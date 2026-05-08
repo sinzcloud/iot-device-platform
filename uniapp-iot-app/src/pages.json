@@ -1,0 +1,20 @@
+{
+  "pages": [
+    { "path": "pages/auth/login", "style": { "navigationBarTitleText": "登录" } },
+    { "path": "pages/auth/register", "style": { "navigationBarTitleText": "注册" } },
+    { "path": "pages/device/list", "style": { "navigationBarTitleText": "我的设备" } },
+    { "path": "pages/device/add", "style": { "navigationBarTitleText": "添加设备" } },
+    { "path": "pages/device/config", "style": { "navigationBarTitleText": "设备配网" } },
+    { "path": "pages/device/detail", "style": { "navigationBarTitleText": "设备详情" } },
+    { "path": "pages/device/control", "style": { "navigationBarTitleText": "设备控制" } },
+    { "path": "pages/device/shadow", "style": { "navigationBarTitleText": "设备影子" } },
+    { "path": "pages/device/ota", "style": { "navigationBarTitleText": "OTA升级" } },
+    { "path": "pages/profile/index", "style": { "navigationBarTitleText": "我的" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "IoT App",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f7fb"
+  }
+}

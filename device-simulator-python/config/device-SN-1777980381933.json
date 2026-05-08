@@ -1,0 +1,46 @@
+{
+  "deviceId": "SN-1777980381933",
+  "sn": "SN-1777980381933",
+  "productKey": "learn-box",
+  "deviceName": "SN-1777980381933",
+  "deviceSecret": "8531ebfcd513365a7e930f1e6d04b492",
+  "chipId": "CHIP-1777980413272",
+  "mac": "AA:BB:45:49:F6:A7",
+  "firmwareVersion": "1.0.0",
+  "batchNo": "BATCH-202605",
+  "model": "learn-box-v1",
+  "region": "CN",
+  "apiBase": "http://localhost:8080",
+  "bootstrapUrl": "http://localhost:8080/api/bootstrap/configs",
+  "endpoints": {
+    "bootstrap": "/api/bootstrap/configs",
+    "activate": "/api/devices/activate",
+    "shadow": "/api/devices/SN-1777980381933/shadow",
+    "commandsPending": "/api/commands/pending/SN-1777980381933",
+    "commandsReport": "/api/commands/report",
+    "otaCheck": "/api/ota/check/SN-1777980381933",
+    "otaReport": "/api/ota/report"
+  },
+  "mqtt": {
+    "host": "localhost",
+    "port": 1883,
+    "useTls": false,
+    "username": "SN-1777980381933",
+    "passwordMode": "sha256(deviceSecret)"
+  },
+  "mtls": {
+    "host": "localhost",
+    "port": 8883,
+    "useTls": true,
+    "caCert": "certs/SN-1777980381933/ca.crt",
+    "clientCert": "certs/SN-1777980381933/device.crt",
+    "clientKey": "certs/SN-1777980381933/device.key",
+    "certSerial": "",
+    "fingerprintSha256": ""
+  },
+  "provisioning": {
+    "waitBleProvision": true,
+    "provisionFile": "provision/SN-1777980381933.json"
+  },
+  "generatedAt": "2026-05-05T11:27:10.589Z"
+}

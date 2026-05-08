@@ -1,0 +1,9 @@
+backendUrl: http://localhost:8080
+mqttHost: localhost
+mqttPort: 1883
+productKey: learn-box
+prefix: SN-GO
+count: 10
+heartbeatSeconds: 10
+shadowSeconds: 15
+qos: 1

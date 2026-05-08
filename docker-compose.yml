@@ -1,0 +1,94 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: iot-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: iot_platform
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: iot-redis
+    ports:
+      - "6379:6379"
+
+  emqx:
+    image: emqx/emqx:5.8.4
+    container_name: iot-emqx
+    ports:
+      - "1883:1883"
+      - "8083:8083"
+      - "8084:8084"
+      - "18083:18083"
+      - "8883:8883"
+    volumes:
+      - ./docker/emqx/certs:/opt/emqx/etc/certs:ro
+    environment:
+      EMQX_DASHBOARD__DEFAULT_USERNAME: admin
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: public123
+      # HTTP Auth：EMQX 连接认证会调用后端 /api/emqx/auth
+      EMQX_AUTHENTICATION__1__MECHANISM: password_based
+      EMQX_AUTHENTICATION__1__BACKEND: http
+      EMQX_AUTHENTICATION__1__METHOD: post
+      EMQX_AUTHENTICATION__1__URL: http://backend:8080/api/iot/emqx/auth
+      EMQX_AUTHENTICATION__1__BODY: '{"username":"$${username}","password":"$${password}","clientid":"$${clientid}","peerhost":"$${peerhost}"}'
+      EMQX_AUTHENTICATION__1__HEADERS__CONTENT_TYPE: application/json
+      # HTTP ACL：发布/订阅 Topic 前调用后端 /api/emqx/acl
+      EMQX_AUTHORIZATION__SOURCES__1__TYPE: http
+      EMQX_AUTHORIZATION__SOURCES__1__METHOD: post
+      EMQX_AUTHORIZATION__SOURCES__1__URL: http://backend:8080/api/iot/emqx/acl
+      EMQX_AUTHORIZATION__SOURCES__1__BODY: '{"username":"$${username}","clientid":"$${clientid}","action":"$${action}","topic":"$${topic}"}'
+      EMQX_AUTHORIZATION__SOURCES__1__HEADERS__CONTENT_TYPE: application/json
+      # mTLS 真实设备证书接入口：8883，要求客户端携带由 CA 签发的设备证书。
+      EMQX_LISTENERS__SSL__DEFAULT__BIND: "0.0.0.0:8883"
+      EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__CACERTFILE: /opt/emqx/etc/certs/cacert.pem
+      EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__CERTFILE: /opt/emqx/etc/certs/cert.pem
+      EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__KEYFILE: /opt/emqx/etc/certs/key.pem
+      EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__VERIFY: verify_peer
+      EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__FAIL_IF_NO_PEER_CERT: "true"
+
+  backend:
+    build: ./backend
+    volumes:
+      - ./docker/emqx/certs:/app/certs:ro
+    container_name: iot-backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      MYSQL_URL: jdbc:mysql://mysql:3306/iot_platform?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root123456
+      REDIS_HOST: redis
+      APP_PKI_CA_CERT_FILE: /app/certs/cacert.pem
+      APP_PKI_CA_KEY_FILE: /app/certs/ca.key
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: iot-frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+
+volumes:
+  mysql-data:

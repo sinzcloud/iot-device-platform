@@ -1,0 +1,54 @@
+{
+  "deviceId": "SN-WEB-0001",
+  "productKey": "learn-box",
+  "deviceName": "SN-WEB-0001",
+  "deviceSecret": "0b2aad6d28c96a21a6e8b961e5b00f4a",
+  "chipId": "CHIP-WEB-0001",
+  "mac": "AA:BB:CC:DD:00:01",
+  "firmwareVersion": "1.0.0",
+  "apiBase": "http://localhost:8080",
+  "apiPaths": {
+    "bootstrap": "/api/bootstrap/configs",
+    "activate": "/api/devices/activate",
+    "online": "/api/devices/online",
+    "heartbeat": "/api/devices/heartbeat",
+    "shadow": "/api/devices/{sn}/shadow",
+    "otaCheck": "/api/ota/check/{sn}",
+    "otaReport": "/api/ota/report",
+    "commandsPending": "/api/commands/pending/{sn}",
+    "commandSent": "/api/commands/{commandId}/sent",
+    "commandReport": "/api/commands/report"
+  },
+  "mqtt": {
+    "host": "localhost",
+    "port": 1883,
+    "useTls": false,
+    "usernameMode": "deviceId",
+    "passwordMode": "sha256Secret",
+    "qos": 1,
+    "keepalive": 60,
+    "cleanSession": false
+  },
+  "tls": {
+    "caCert": "certs/cacert.pem",
+    "clientCert": "certs/device.crt",
+    "clientKey": "certs/device.key",
+    "insecureSkipVerify": true
+  },
+  "runtime": {
+    "heartbeatSeconds": 10,
+    "shadowSeconds": 15,
+    "otaCheckSeconds": 30,
+    "networkDelayMs": 0,
+    "simulateOfflinePercent": 0,
+    "simulateOtaFailPercent": 0,
+    "commandPollSeconds": 5
+  },
+  "provisioning": {
+    "mode": "BLE_SIMULATED",
+    "waitBeforeNetwork": false,
+    "bleHost": "127.0.0.1",
+    "blePort": 19090,
+    "timeoutSeconds": 0
+  }
+}

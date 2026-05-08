@@ -1,0 +1,55 @@
+{
+  "name": "factory-tool-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.12.3",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "electron:dev": "concurrently \"vite --host 0.0.0.0 --port 5173\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build",
+    "dist:win": "pnpm build && electron-builder --win --x64",
+    "pack:win": "pnpm build && electron-builder --win --x64 --dir"
+  },
+  "dependencies": {
+    "@vitejs/plugin-vue": "^5.1.4",
+    "vite": "^5.4.8",
+    "vue": "^3.5.10",
+    "element-plus": "^2.8.4",
+    "axios": "^1.7.7",
+    "serialport": "^12.0.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "concurrently": "^9.0.1",
+    "wait-on": "^8.0.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.sinz.iot.factorytool",
+    "productName": "Factory Tool",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "dir",
+        "nsis"
+      ],
+      "artifactName": "Factory-Tool-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

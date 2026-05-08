@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Device Platform Demo Portal</title>
+  <style>
+    body { font-family: Arial, "Microsoft YaHei", sans-serif; margin: 40px; background: #f6f7fb; color: #222; }
+    .card { background: #fff; border-radius: 14px; padding: 22px; margin: 16px 0; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    code { background: #f0f2f5; padding: 2px 6px; border-radius: 6px; }
+    h1 { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h1>IoT Device Platform 三端真实工程入口</h1>
+  <p>旧 HTML 模拟器已删除，只保留真实工程：Factory Tool EXE、uni-app、Python/Go 设备模拟器。</p>
+
+  <div class="card">
+    <h2>1. 平台服务</h2>
+    <p>运行：<code>scripts\start-all.cmd</code></p>
+    <p>后端健康：<a href="http://localhost:8080/actuator/health" target="_blank">http://localhost:8080/actuator/health</a></p>
+    <p>EMQX：<a href="http://localhost:18083" target="_blank">http://localhost:18083</a>，账号 admin / public123</p>
+  </div>
+
+  <div class="card">
+    <h2>2. 工厂烧录工具</h2>
+    <p>运行：<code>scripts\open-factory-tool.cmd</code></p>
+    <p>如需单独生成 EXE：<code>scripts\build-factory-exe.cmd</code></p>
+  </div>
+
+  <div class="card">
+    <h2>3. 用户 App</h2>
+    <p>运行：<code>scripts\open-uniapp-h5.cmd</code></p>
+    <p>地址：<a href="http://localhost:5174" target="_blank">http://localhost:5174</a></p>
+  </div>
+
+  <div class="card">
+    <h2>4. 真实设备模拟器</h2>
+    <p>Python 单设备：<code>scripts\run-python-device.cmd</code></p>
+    <p>Go 批量设备：<code>scripts\run-go-devices.cmd</code></p>
+  </div>
+</body>
+</html>
